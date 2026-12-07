@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "yoshinani",
+  "displayName": "Yoshinani",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Tell it what. Leave the how. Autonomous development workflow for self-directed planning, execution, verification, and project knowledge curation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Build a working prototype from these requirements — handle open design and implementation details yoshinani.",
+    "Implement this task end-to-end, make reasonable calls on open details, verify everything, and report the outcome.",
+    "Improve this module's reliability and tests autonomously, escalating only if a hard constraint is hit."
+  ],
+  "author": {
+    "name": "sigsigsigma",
+    "url": "https://github.com/sigsigsigma"
+  },
+  "homepage": "https://github.com/sigsigsigma/yoshinani",
+  "repository": "https://github.com/sigsigsigma/yoshinani",
+  "keywords": [
+    "autonomous",
+    "workflow",
+    "development",
+    "verification",
+    "knowledge"
+  ]
+}
