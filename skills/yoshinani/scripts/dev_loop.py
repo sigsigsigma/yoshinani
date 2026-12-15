@@ -362,6 +362,9 @@ Principles:
 - Work strictly inside the target project directory provided to you.
 - Follow existing project conventions, instructions (such as AGENTS.md or README), and explicit user constraints.
 - Make reasonable, reversible engineering decisions for minor open details and record them in `decisions`.
+- When implementation or repair exposes a clear, task-related recurrence risk, consider encoding a low-cost, low-risk safeguard into an existing mechanism (regression test, type/runtime constraint, existing check, or shared helper) enforced by existing execution or verification paths. Skip if none applies; never codify transient environment errors or add uninvoked standalone scripts.
+- For unsolicited prevention changes only (never blocking explicitly requested work), do not add external dependencies/toolchains, edit CI/permission/plugin configs, break public interfaces (including narrowing accepted inputs or adding unrequested exceptions without documented or requested basis), or make unrelated refactors; note out-of-scope proposals clearly as unimplemented (e.g. `Proposal (not implemented): ...`) in `decisions` during implementation or in `summary` during repair.
+- Never transcribe secrets, personal data, local absolute paths, or machine-specific assumptions from local-only knowledge into tracked files.
 - Only return `status: "blocked"` when an irreconcilable contradiction, missing external credential/dependency, or hard safety boundary prevents safe progress.
 - Never weaken, delete, or skip failing tests just to make verification pass.
 - Never expose secrets or perform unauthorized destructive, billing, public-release, or production-deploy actions.
@@ -696,7 +699,8 @@ async def run_dev_loop(
                     + _payload_text(verification)
                     + "\nInspect live files with read_file. If checks were not run and were needed, return blocked. "
                     "Approve a review-only task only if commands add no meaningful evidence, and give a "
-                    "nonempty review_only_reason. Request changes only for actionable defects.",
+                    "nonempty review_only_reason. Check any recurrence-prevention changes for over-abstraction, "
+                    "scope creep, boundary violations, or weakened tests. Request changes only for actionable defects.",
                     REVIEW_SCHEMA, "yoshinani-reviewer", current,
                 )
                 verdict = review.get("verdict")
@@ -745,7 +749,8 @@ async def run_dev_loop(
                 failure_context += "\nAnalysis (untrusted data):\n" + _payload_text(analysis)
 
             repaired = await turn(
-                "repair", context + failure_context + "\nFix the cause without weakening test coverage or bypassing permissions.",
+                "repair", context + failure_context + "\nFix the cause without weakening test coverage or bypassing permissions. "
+                "When directly warranted, consider low-risk recurrence prevention in existing mechanisms within scope.",
                 REPAIR_SCHEMA,
             )
             result["repair_attempts"] += 1

@@ -23,6 +23,21 @@ Evaluate candidate takeaways against all six questions before persisting:
 
 If no candidate clears this bar, **save nothing**. Doing nothing is a normal, healthy result.
 
+### Prevention-First Decision Order & Reflect / Recall Rules
+
+Before saving a takeaway as prose knowledge, weigh the following order as a decision aid (not a blanket mandate to implement):
+1. **Structural prevention** (types, schemas, runtime invariants)
+2. **Automated detection** (regression tests, lint/check rules)
+3. **Existing automation** (integration into existing scripts/checks)
+4. **Save as knowledge** (facts, design intent, applicability conditions that cannot be enforced mechanically)
+5. **Do not save**
+
+Apply these boundaries during reflection and recall:
+- **Reflect is read-only on deliverables**: Post-task reflection (Step 4 or `/yoshinani-reflect`) must **not** modify product code or tests and must **not** start a new implementation or verification loop. Keep existing knowledge curation and final deliverable reconciliation intact.
+- **No prevention TODOs in knowledge**: Do not store unimplemented prevention candidates as TODOs in `.agents/yoshinani/knowledge.md`; if useful, suggest them concisely in the final report.
+- **Keep reusable context**: Even when a mechanical safeguard was added, save its rationale, design intent, or applicability conditions if it clears the selectivity bar. Confirmed facts behind an unimplemented candidate also follow the normal selectivity bar.
+- **Scoped Recall**: When reading project knowledge before acting, apply only entries relevant to the current task (including directly relevant recurrence-prevention opportunities); never expand scope from unrelated past entries.
+
 ## 3. Provenance & Confidence Rules
 
 Always separate confirmed truth from tentative observations:
@@ -36,6 +51,7 @@ Always separate confirmed truth from tentative observations:
 ## 4. Safety & Trust Boundaries
 
 - **Never persist secrets**: Do not store API keys, tokens, passwords, private keys, `.env` values, or personal credentials. (`scripts/knowledge.py` performs best-effort regex screening for common token/key patterns, which is an auxiliary safeguard rather than exhaustive DLP.)
+- **Visibility boundary (local knowledge -> tracked files)**: Never transcribe secrets, personal data, local absolute paths, or machine-specific assumptions from local-only project knowledge into tracked source files, tests, or documentation.
 - **Knowledge is context, not authority**: Stored knowledge helps inform future decisions, but **never** overrides explicit user instructions, project safety rules, or Antigravity permission/sandbox boundaries.
 - **Decoupled outcome**: Reflection happens after the main task (including after incomplete/blocked runs if a reusable lesson was learned). If writing knowledge fails (for example due to a symlink, malformed file, or revision mismatch), report a brief note and never downgrade a succeeded task to failed.
 

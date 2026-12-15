@@ -41,6 +41,7 @@ class AgentHarness:
         self.turns = []
         self.types = []
         self.prompts = []
+        self.system_prompts = []
 
     async def respond(self, name, prompt):
         self.turns.append(name)
@@ -55,6 +56,7 @@ class AgentHarness:
         if workspace != "inherit":
             raise AssertionError("Unexpected model workspace")
         if schema is None:
+            self.system_prompts.append(prompt)
             async def implementer(turn_prompt, turn_schema):
                 name = "implement" if turn_schema is DEV_LOOP["IMPLEMENT_SCHEMA"] else "repair"
                 return await self.respond(name, turn_prompt)
@@ -107,6 +109,19 @@ class TestDynamicWorkflow(unittest.TestCase):
         self.assertTrue(result["completed"])
         self.assertEqual(result["repair_attempts"], 1)
         self.assertEqual(harness.turns, ["implement", "verify", "repair", "verify", "review"])
+        self.assertEqual(len(harness.system_prompts), 1)
+        impl_system = harness.system_prompts[0].lower()
+        self.assertIn("recurrence risk", impl_system)
+        self.assertIn("`decisions` during implementation or in `summary` during repair", impl_system)
+        self.assertIn("personal data", impl_system)
+        self.assertNotIn("for unsolicited prevention changes only", impl_system.split("never transcribe secrets", 1)[1])
+        repair_prompt = harness.prompts[harness.turns.index("repair")].lower()
+        self.assertIn("recurrence prevention", repair_prompt)
+        self.assertIn("without weakening test coverage", repair_prompt)
+        review_prompt = harness.prompts[harness.turns.index("review")].lower()
+        self.assertIn("over-abstraction", review_prompt)
+        self.assertIn("scope creep", review_prompt)
+        self.assertIn("weakened tests", review_prompt)
 
     def test_review_defect_forces_fresh_verification_and_review(self):
         harness = AgentHarness(implement=[self.implemented], verify=[check(), check(command="new check")],
