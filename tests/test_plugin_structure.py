@@ -161,6 +161,35 @@ class TestPluginStructure(unittest.TestCase):
         self.assertNotIn("run_workflow", light)
         self.assertNotIn("yoshinani-verifier", light)
 
+    def test_encode_enforce_reflect_and_recall_boundaries(self) -> None:
+        skill = (REPO_ROOT / "skills" / "yoshinani" / "SKILL.md").read_text(encoding="utf-8").lower()
+        reflect = (REPO_ROOT / "skills" / "yoshinani-reflect" / "SKILL.md").read_text(encoding="utf-8").lower()
+        curation = (
+            REPO_ROOT / "skills" / "yoshinani" / "references" / "knowledge-curation.md"
+        ).read_text(encoding="utf-8").lower()
+        implementer = (REPO_ROOT / "agents" / "yoshinani-implementer.md").read_text(encoding="utf-8").lower()
+
+        # Reflect stays read-only on deliverables and does not restart loops or store prevention TODOs.
+        for doc in (reflect, curation):
+            self.assertIn("not** modify product code or tests", doc)
+            self.assertIn("new implementation", doc)
+            self.assertIn("todo", doc)
+        self.assertIn("do not modify product code or tests", skill)
+
+        # Recall stays scoped to relevant entries and protects local-only personal/secret/path data.
+        for doc in (skill, curation):
+            self.assertIn("relevant to the current task", doc)
+            self.assertIn("personal data", doc)
+            self.assertIn("absolute paths", doc)
+
+        # Implementer keeps visibility protection unconditional and aligns reporting with output schemas.
+        self.assertIn("`decisions` during implementation or in `summary` during repair", implementer)
+        self.assertIn("personal data", implementer)
+        self.assertNotIn(
+            "unsolicited recurrence-prevention changes",
+            implementer.split("never transcribe secrets", 1)[1],
+        )
+
     def test_bilingual_design_docs_exist_and_cross_link(self) -> None:
         en = (REPO_ROOT / "docs" / "design.md").read_text(encoding="utf-8")
         ja = (REPO_ROOT / "docs" / "design.ja.md").read_text(encoding="utf-8")
