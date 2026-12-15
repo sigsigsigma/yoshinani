@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- Consider low-risk recurrence prevention during normal implementation and repair (Encode & Enforce). Integrate safeguards into project checks or execution paths that already run, without adding a separate workflow.
+- Add regression coverage for the guidance sent to Deep implementation, repair, and review roles, and for key Reflect and Recall boundaries.
+
+### Changed
+
+- Keep Reflect read-only on deliverables. Store reusable project knowledge instead of unimplemented prevention TODOs, and apply recalled knowledge only when relevant to the current task.
+
 ## [0.1.0] - 2026-12-07
 
 Initial release of Yoshinani.
@@ -30,5 +41,6 @@ Initial release of Yoshinani.
   - Bilingual documentation (`README.md`, `README.ja.md`, `docs/design.md`, `docs/design.ja.md`, `docs/releasing.md`, `docs/releasing.ja.md`, `CHANGELOG.md`, `CHANGELOG.ja.md`) and workspace contributor rules (`.agents/rules/AGENTS.md`).
   - Python 3.11+ standard-library `unittest` suite (`tests/`) and GitHub Actions CI (`.github/workflows/ci.yml` on `ubuntu-24.04` across Python `3.11`, `3.12`, and `3.14`).
 
-[Unreleased]: https://github.com/sigsigsigma/yoshinani/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/sigsigsigma/yoshinani/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/sigsigsigma/yoshinani/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sigsigsigma/yoshinani/releases/tag/v0.1.0

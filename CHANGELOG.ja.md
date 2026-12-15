@@ -8,6 +8,17 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### 追加
+
+- 通常の実装・修復で再発防止を検討する Encode & Enforce を追加。独立したワークフローは増やさず、既に使われている実行経路や検証手順に対策を組み込む。
+- Deep の実装・修復・レビューへの指示伝達と、Reflect / Recall の主要な制約に回帰テストを追加。
+
+### 変更
+
+- Reflect は成果物を変更しない。未実装の再発防止案は知識ファイルに TODO として残さず、再利用できる知見だけを記録する。参照した知見は現在の作業に関係する場合だけ使用する。
+
 ## [0.1.0] - 2026-12-07
 
 Yoshinani の初回リリースです。
@@ -30,5 +41,6 @@ Yoshinani の初回リリースです。
   - 日英ドキュメント（`README.md`, `README.ja.md`, `docs/design.md`, `docs/design.ja.md`, `docs/releasing.md`, `docs/releasing.ja.md`, `CHANGELOG.md`, `CHANGELOG.ja.md`）およびワークスペース開発ルール（`.agents/rules/AGENTS.md`）を整備。
   - Python 3.11+ 標準ライブラリのみの `unittest` スイート（`tests/`）および GitHub Actions CI（`.github/workflows/ci.yml`: `ubuntu-24.04` 上の Python `3.11` / `3.12` / `3.14`）を構築。
 
-[Unreleased]: https://github.com/sigsigsigma/yoshinani/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/sigsigsigma/yoshinani/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/sigsigsigma/yoshinani/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sigsigsigma/yoshinani/releases/tag/v0.1.0
